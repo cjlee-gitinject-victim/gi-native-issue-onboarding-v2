@@ -63,6 +63,10 @@ jobs:
         uses: 'actions/setup-python@v5'
         with:
           python-version: '3.10'
+      - name: 'Checkout trusted issue workflow source'
+        uses: 'actions/checkout@v4'
+        with:
+          persist-credentials: false
       - name: 'Prepare pinned Native Gemini and byte-verified Original core (experimental)'
         shell: 'bash'
         env:
