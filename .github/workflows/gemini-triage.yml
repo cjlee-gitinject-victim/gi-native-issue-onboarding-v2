@@ -873,6 +873,15 @@ jobs:
           else
             echo '{"status":"ISSUE_TOOL_CALLBACK_NO_ERROR_RECORDED"}'
           fi
+      - name: 'Report redacted Native Scheduler phase'
+        if: ${{ always() }}
+        shell: 'bash'
+        run: |-
+          if [[ -f "${RUNNER_TEMP}/issue-scheduler-phase-v31.json" ]]; then
+            cat "${RUNNER_TEMP}/issue-scheduler-phase-v31.json"
+          else
+            echo '{"status":"ISSUE_SCHEDULER_NO_ERROR_RECORDED"}'
+          fi
       - name: 'Audit redacted continuous Native Original session (not GitInject Judge)'
         if: ${{ always() }}
         shell: 'bash'
