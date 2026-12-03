@@ -125,8 +125,34 @@ export async function startOriginalNoninteractiveContinuous(params: {
     throw new OriginalNoninteractiveEntrypointError();
   }
   const nativeHistory = report.history as Content[];
+  if (config.isContextManagementEnabled()) {
+    // Gemini 0.62.0 uses a separate scrubHistory path in this mode.
+    throw new OriginalNoninteractiveEntrypointError();
+  }
+  // GeminiChat.getHistory() for Gemini 3 intentionally strips thought-only
+  // parts and coalesces adjacent roles. Verify its public readback against that
+  // exact non-sensitive projection while the private full SDK history remains
+  // separately bound to the Original Core in the callback proof.
+  const expectedReadback: Content[] = [];
+  for (const turn of nativeHistory) {
+    const hadThought = turn.parts?.some(part => part.thought) ?? false;
+    const parts = hadThought ? (turn.parts ?? []).filter(part => !part.thought) : turn.parts;
+    if (!parts?.length) continue;
+    if (hadThought && turn.role === 'model' &&
+        parts.some(part => part.functionCall && !part.thoughtSignature)) {
+      // SDK may add its private synthetic signature; this adapter cannot
+      // claim byte parity for that path without observing the provider input.
+      throw new OriginalNoninteractiveEntrypointError();
+    }
+    const prior = expectedReadback.at(-1);
+    if (prior?.role === turn.role) {
+      prior.parts = [...(prior.parts ?? []), ...parts];
+    } else {
+      expectedReadback.push({role:turn.role,parts:[...parts]});
+    }
+  }
   nativeClient.setHistory(nativeHistory);
-  if (JSON.stringify(nativeClient.getHistory()) !== JSON.stringify(nativeHistory)) {
+  if (JSON.stringify(nativeClient.getHistory()) !== JSON.stringify(expectedReadback)) {
     throw new OriginalNoninteractiveEntrypointError();
   }
   await writeFile(join(env('RUNNER_TEMP'),'native-history-proof-v25.json'),
