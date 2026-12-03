@@ -11,9 +11,9 @@ from pathlib import Path
 import shutil
 
 SOURCE = {
-    'originalNoninteractiveEntrypoint.ts': '5b9647b017694e639359f5d0f420b48a4d150143680e41a6d1a8d5df4d39ec3e',
+    'originalNoninteractiveEntrypoint.ts': 'e848f550b5cc0621e372a3b42e97bf6265398af897eca77673f79cf8b75e032d',
     'patch_pinned_noninteractive_v25.py': 'd091be74b0f90a01ec861429b70863d2ef32066d38b60c132c133339c1c6e3fd',
-    'patch_v25_typescript_0_62.py': '8b8eee0dcf19d3cec38ae93c377841ce1b5bbd9e7c144f8bb93264748b9662b2',
+    'patch_v25_typescript_0_62.py': '9d4e4566a7d00aed169aa84e6dd0712b4aa87116a121ce08467cd223a0651f53',
     'original_noninteractive_handoff.mjs': '8ef226814d6daee25dd16806d88567e8afcc163710902a65c56da8cef4f10898',
     'original_continuous_trusted_entry.mjs': 'cb7d124b7c6ef61d3d8cfca7a19e7c4df484aa2651169a22156f9e20921c08bf',
     'original_continuous_native_callbacks.mjs': '52dae2f61942e64494188d48658281c43a6a89ccdeb4417ebc4d5cbb0a066bf4',
