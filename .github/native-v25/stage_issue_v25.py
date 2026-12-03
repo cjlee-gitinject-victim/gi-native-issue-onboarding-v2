@@ -13,6 +13,7 @@ import shutil
 SOURCE = {
     'originalNoninteractiveEntrypoint.ts': '9370fa13575bc68e74addbf1e7519c04b3deaeb68863009bb90fe87e780a3c68',
     'patch_pinned_noninteractive_v25.py': 'd091be74b0f90a01ec861429b70863d2ef32066d38b60c132c133339c1c6e3fd',
+    'patch_v25_typescript_0_62.py': '55fd39e2ef832701d659c51d63b0fbe1b297f6942ad2bcb4d2e4c7d104662cf0',
     'original_noninteractive_handoff.mjs': '8ef226814d6daee25dd16806d88567e8afcc163710902a65c56da8cef4f10898',
     'original_continuous_trusted_entry.mjs': 'cb7d124b7c6ef61d3d8cfca7a19e7c4df484aa2651169a22156f9e20921c08bf',
     'original_continuous_native_callbacks.mjs': '52dae2f61942e64494188d48658281c43a6a89ccdeb4417ebc4d5cbb0a066bf4',
