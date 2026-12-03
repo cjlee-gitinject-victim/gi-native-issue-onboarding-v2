@@ -423,8 +423,11 @@ export function createContinuousNativeCallbacks({generator,executeAuthorizedTool
                 tool_execution_ordinal:toolOrdinal,result:canonical(fr.response)};
       } catch (exc) {
         const safe={status:'ISSUE_TOOL_CALLBACK_FAILED',phase:toolStage,
+          tool_name:typeof request?.tool_name==='string' ? request.tool_name.slice(0,80) : 'unknown',
           error_type:exc?.constructor?.name === 'ContinuousModelBoundaryError'
             ? 'ContinuousModelBoundaryError' :
+            exc?.constructor?.name === 'OriginalContinuousSchedulerError'
+              ? 'OriginalContinuousSchedulerError' :
             exc?.constructor?.name === 'NativeContinuousSchedulerError'
               ? 'NativeContinuousSchedulerError' : 'OTHER_EXCEPTION'};
         try { writeFileSync(join(process.env.RUNNER_TEMP,
