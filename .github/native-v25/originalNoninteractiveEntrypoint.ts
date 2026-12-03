@@ -145,7 +145,7 @@ export async function startOriginalNoninteractiveContinuous(params: {
       throw new OriginalNoninteractiveEntrypointError();
     }
     const prior = expectedReadback.at(-1);
-    if (prior?.role === turn.role) {
+    if (prior && prior.role === turn.role) {
       prior.parts = [...(prior.parts ?? []), ...parts];
     } else {
       expectedReadback.push({role:turn.role,parts:[...parts]});
