@@ -12,14 +12,16 @@ import shutil
 
 SOURCE = {
     'originalNoninteractiveEntrypoint.ts': 'e848f550b5cc0621e372a3b42e97bf6265398af897eca77673f79cf8b75e032d',
+    'originalContinuousAuthority.ts': '9b6457898c62b07301413aa57f404e2a4e69c0406ae57906c3e98dd6dfa68331',
     'patch_pinned_noninteractive_v25.py': 'd091be74b0f90a01ec861429b70863d2ef32066d38b60c132c133339c1c6e3fd',
     'patch_v25_typescript_0_62.py': '9d4e4566a7d00aed169aa84e6dd0712b4aa87116a121ce08467cd223a0651f53',
     'original_noninteractive_handoff.mjs': '8ef226814d6daee25dd16806d88567e8afcc163710902a65c56da8cef4f10898',
     'original_continuous_trusted_entry.mjs': 'cb7d124b7c6ef61d3d8cfca7a19e7c4df484aa2651169a22156f9e20921c08bf',
-    'original_continuous_native_callbacks.mjs': '52dae2f61942e64494188d48658281c43a6a89ccdeb4417ebc4d5cbb0a066bf4',
+    'original_continuous_native_callbacks.mjs': '0e7c89233a3e81789257e1148084580b2f5e37c69ffbed2b685ed05735405a23',
     'original_continuous_runner.py': 'bea3a18f86ddad282ea8123635665d830cd6b188f8e53b910db8b5de7837356e',
 }
 OLD_CALLBACK = '03f1ee9cc680c63011b13fe08c4d14c3acbc68a8bef3ddf486e063a863929eed'
+OLD_AUTHORITY = '7b4c0ebec8176707f429c2c02802bd2867aa0ff74c6a8cd293bc4c05792e365f'
 
 
 def sha(path: Path) -> str:
@@ -53,8 +55,11 @@ def main() -> None:
     if args.phase == 'prebuild':
         for name, dest in (
             ('originalNoninteractiveEntrypoint.ts', package / 'src/native/originalNoninteractiveEntrypoint.ts'),
+            ('originalContinuousAuthority.ts', package / 'src/native/originalContinuousAuthority.ts'),
             ('patch_pinned_noninteractive_v25.py', package / 'src/patch/patch_pinned_noninteractive_v5.py'),
         ):
+            if name == 'originalContinuousAuthority.ts' and sha(dest) != OLD_AUTHORITY:
+                raise RuntimeError('PINNED_SCHEDULER_AUTHORITY_CHANGED')
             if sha(dest) == SOURCE[name]:
                 raise RuntimeError('ADAPTER_ALREADY_STAGED')
             shutil.copyfile(source / name, dest)
